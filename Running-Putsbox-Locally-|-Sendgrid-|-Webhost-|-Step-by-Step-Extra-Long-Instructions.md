@@ -1,7 +1,7 @@
 # So.. you want to _PutsBox_?
 
 
-We've been using [PutsBox](https://putsbox.com/) for E2E email testing integration in our [automation framework 'Steve'](https://github.com/BookingBug/qa-automation) for over a year, it's great!
+We've been using [PutsBox](https://putsbox.com/) for E2E email testing integration in our automation framework 'Steve' for over a year, it's great!
 
 [PutsBox](https://putsbox.com/) allows you to instantly create a brand-new _temporary-but-real_ email inbox, and then use a UI to check that those emails arrive, (you can view them as HTML too, if you need to check visual stuff) you can even do some analysis on the attachments. It solves a lot of the problems we come across, and problems we see mentioned in the testing community. And it's free and it's swanky.
 
