@@ -18,20 +18,23 @@ You can create buckets with any email you like (our integration does this alread
 Turned out it was a little bit of a PITA to setup, but here's how:
 
 ### Pre-Requisites 
+
 You'll want to use a machine that faces the internet, or else it'll be a bit harder and we're not covering that for security reasons.
 You need to create a free SendGrid account.
 You should own a domain that you can administrate.
 
 Install: [at time of writing]
 1. git
-2. `ruby 2.5.0` , `rvm` , `rvm use 2.5.0`, `rails`, `bundler` (gem install bundler)
+2. `ruby 2.5.5` , `rvm` , `rvm use 2.5.5`, `rails`, `bundler` (gem install bundler)
 [https://rvm.io/rvm/install](https://rvm.io/rvm/install) = you can install rails with this or independently, up to you.
 3. mongodb 
+
 ```
 fedora / centos etc: 
 sudo yum install mongodb-org
 sudo systemctl start mongod
 ```
+
 ```
 OSX:
 brew install mongo
@@ -48,8 +51,10 @@ sudo chown -R mongod:mongod /data/db
 sudo chown -R `id -u` /data/db
 sudo chmod -R go+w /data/db
 ```
+
 4. rails
 5. devise
+
 ```
 fedora/centos etc
 gem install devise
@@ -57,6 +62,7 @@ OR
 add gem 'devise'
 to your Gemfile (may already get installed by bundler)
 ```
+
 ```
 OSX:
 brew install devise
@@ -68,6 +74,7 @@ cd putsbox
 bundle install
 rails server
 ```
+
 7. stuff
 
 You may have some issues with keys here, here's a few handy shell commands I used, along with google and the [PutsBox issue tracker](https://github.com/phstc/putsbox/issues?q=is%3Aissue+is%3Aclosed). 
@@ -85,7 +92,9 @@ then add the necessary stuff to `config/secrets.yml`
 (you can copy [this](https://github.com/GoogleCloudPlatform/getting-started-ruby/blob/master/1-hello-world/config/secrets.yml) etc, but _change the keys_!)
 
 ### Run it:
+
 `bundle exec rspec`
+
 Does this work? I hope so, if not, google is your friend.
 
 It works?
@@ -96,9 +105,11 @@ Now try and access the app through port 3000 on the machines localhost, or where
 Do you see a PutsBox UI? Hope so!
 
 ### Making it all work with your domain.
+
 This is where it maybe gets a little more complicated, depends on how easy you find the next bit. You may want to go to bed first. Or drink stimulating drinks.
 
 ### Pre-Requisites 2
+
 Set yourself up a SendGrid trial. Or use your existing account. 
 
 It should be free for what we're using it for.
@@ -115,6 +126,7 @@ By the end of it you should be able to send an email to {blah}@{blah.yourdomain}
 If you do, _Good work!_
 
 ### Some issues the writer came up against:
+
 In 
 
 `/app/controllers/buckets_controller.rb` 
@@ -126,6 +138,7 @@ change the line
 to your email domain. Otherwise PutsBox will get a `nil` error.
 
 Replace the same domain into
+
 ```
 config/environments/production.rb 
 app/views/buckets/_form.html.erb 
@@ -134,6 +147,7 @@ app/helpers/application_helper.rb
 
 Or else your PutsBox UI will default to referring to the old putsbox.com url.
 The writer had another error trying to preview an email:
+
 ```
 This site can’t be reached
 preview.{blah}’s server IP address could not be found.
@@ -143,6 +157,7 @@ DNS_PROBE_FINISHED_NXDOMAIN
 This was because I had used my domain provider's DNS settings, which led to me getting confused and using my hosting provider's DNS settings directly instead, which worked - and now the subdomain `preview` worked for the writer's PutsBox application. `¯\_(ツ)_/¯`
 
 ### Round up:
+
 It sounds like a lot, but you can have it done in an hour. I can't guarantee that your MX records etc will propagate instantly, but they might. Good luck.
 
 Now when I send an email to my new subdomain, it appears in my PutsBox buckets, and I am in full control, and _not costing the PutsBox devs any Heroku monies_, and we have **vanity test email urls**, sorted! 👍 
